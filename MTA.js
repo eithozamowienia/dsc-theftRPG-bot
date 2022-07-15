@@ -283,6 +283,17 @@ module.exports = (bot) => {
 		return true;
 	}
 
+	bot.MTA.getVehicleOnlineData = async (vehicleID, vehicleModel) => {
+		if (!vehicleID) return false;
+		let modelData = MTA[s].getVehicleInfoFromModel(vehicleModel);
+		let location = MTA[s].getVehicleLocation(vehicleID);
+
+		modelData = await modelData; // zeby nie robilo synchronicznie tylko rownolegle
+		location = await location;
+		if (!modelData || modelData.error) return false;
+		return { modelData: modelData, location: location };
+	}
+
 
 	return {
 		connection: MTA,
@@ -292,5 +303,6 @@ module.exports = (bot) => {
 		removeSpecialRole: bot.MTA.removeSpecialRole,
 		addSpecialRole: bot.MTA.addSpecialRole,
 		syncRoles: bot.MTA.syncRoles,
+		getVehicleOnlineData: bot.MTA.getVehicleOnlineData
 	};
 }

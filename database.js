@@ -148,46 +148,52 @@ module.exports = (bot) => {
 	///////
 
 	bot.db.getPlayerVehiclesList = async UID => {
-		const [res] = await pool.query('SELECT id, model, engine FROM sr_vehicles WHERE owner=? LIMIT 300', [UID]);
+		const [res] = await pool.query('SELECT id, model, silnik AS engine FROM sr_vehicles WHERE ownedPlayer=? LIMIT 300', [UID]);
+		console.log(res);
 		if (!res || res.length == 0)
 			return false;
 		return res;
 	}
 
 	bot.db.getVehicleInfo = async ID => {
-		const [res] = await pool.query('SELECT model, engine, position, parking, color, lightColor, tuning, distance AS mileage, fuel, bak AS tank, type, driveType, lastDriver, mk1, mk2, mk3, rh1 FROM sr_vehicles WHERE id=? LIMIT 1', [ID]);
+		const [res] = await pool.query('SELECT v.id, v.model, v.silnik, v.pos, v.parking, v.color, v.headlights AS lightColor, v.tuning, v.mileage, v.fuel, v.bak AS tank, v.typsilnika AS engineType, v.cylindry, v.driver AS lastDriver, v.rejestracja AS plateText, v.createdate, v.us1, v.us2, v.us3, v.1naserwerze, v.ownedPlayer AS ownerID, u.login AS ownerNick FROM sr_vehicles v LEFT JOIN sr_users u ON v.ownedPlayer = u.id WHERE v.id=? LIMIT 1', [ID]);
 		if (!res || res.length == 0)
 			return false;
 		const row = res[0];
-		const visualTuneDB = JSON.parse(row.tuning)[0];
+		const visualTuneDB = row.tuning ? row.tuning.split(',') : [];
 		let tune = { visual: [], mechanical: [] };
-		console.log(tune);
 		for (const elem of visualTuneDB) tune.visual.push(bot.MTA.vehicleTuneNames[elem] || elem);
-		if (row.mk1) tune.mechanical.push('MK1');
-		if (row.mk2) tune.mechanical.push('MK2');
-		if (row.mk3) tune.mechanical.push('MK3');
-		if (row.rh1) tune.mechanical.push('RH1');
+		if (row.us1) tune.mechanical.push('US1');
+		if (row.us2) tune.mechanical.push('US2');
+		if (row.us3) tune.mechanical.push('US3');
+	//	if (row.rh1) tune.mechanical.push('RH1');
 		let data = {
+			id: ID,
 			model: row.model,
-			engine: row.engine.toFixed(1),
-			position: JSON.parse(row.position)[0],
+			owner: {
+				id: row.ownerID,
+				nick: row.ownerNick
+			},
+			engine: row.silnik.toFixed(1),
+			position: chunk(row.pos.split(','), 3),
 			parking: row.parking,
-			color: chunk(JSON.parse(row.color)[0], 3),
-			lightColor: JSON.parse(row.lightColor)[0],
+			color: chunk(row.color.split(','), 3),
+			lightColor: row.lightColor.split(','),
 			visualTuneDB,
 			tune,
 			mileage: row.mileage,
 			fuel: row.fuel,
 			tank: row.tank,
-			type: row.type,
-			driveType: row.driveType,
+			engineType: row.engineType,
+			cylinders: row.cylindry,
 			lastDriver: row.lastDriver,
+			plateText: row.plateText,
+			createDate: row.createdate,
+			firstModel: row['1naserwerze']
 
 			/////////////
 		
 		}
-		console.log(row);
-		console.log(data);
 		return data;
 	}
 

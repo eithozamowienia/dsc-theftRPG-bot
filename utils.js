@@ -113,6 +113,20 @@ function emojisToOldStyleText(text) {
 	return text;
 }
 
+function componentToHex(c) {
+	c = parseInt(c);
+	const hex = c.toString(16);
+	return hex.length == 1 ? "0" + hex : hex;
+}
+  
+function rgbToHex(r, g, b) {
+	return "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
+}
+
+function removeHex(string) {
+	return string.replaceAll(/#[a-fA-F0-9]{6}/g, '');
+}
+
 module.exports = {
 	hasAdminPermissions,
 	dli,
@@ -122,5 +136,7 @@ module.exports = {
 	getContentFromCodeBlock,
 	chunk,
 	groupBy,
-	emojisToOldStyleText
+	emojisToOldStyleText,
+	rgbToHex,
+	removeHex
 }

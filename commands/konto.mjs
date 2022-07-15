@@ -145,5 +145,28 @@ export async function executeAction(interaction) {
 	const db = interaction.client.db;
 	const MTA = bot.MTA.connection[config.MTAScriptName];
 	const UID = +interaction.customId.replace(commandName+'__vehicles', '');
-	interaction.followUp('dalej nie ma bo nie mam struktury vehicles');
+	const vehiclesList = await db.getPlayerVehiclesList(UID);
+	if (!vehiclesList) {
+		const embed = embeds.error('Brak pojazdów',  'Wskazany gracz nie ma żadnego pojazdu.', config.colors.yellow);
+		return interaction.followUp({ embeds: [embed] });
+	}
+	const detailedVehiclesList = await Promise.all(
+		vehiclesList.map(async elem => {
+			let vehicleInfo = await MTA.getVehicleInfoFromModel(elem.model);
+			const vehicleName = vehicleInfo.error ? elem.model : vehicleInfo.name;
+			const vehicleType = vehicleInfo.error ? 'Automobile' : vehicleInfo.type;
+			const emojis = {
+				Automobile: '🚗',
+				BMX: '🚲',
+				Bike: '🏍️',
+				Plane: '✈️',
+				Helicopter: '🚁',
+				Boat: '⛵',
+				Train: '🚆'
+			}
+			return `${emojis[vehicleType]} [${elem.id}] ${vehicleName} ${elem.engine.toFixed(1)}`;
+		})
+	);
+	const embed = embeds.success('Pojazdy gracza', detailedVehiclesList.join('\n'), config.colors.white);
+	return interaction.followUp({ embeds: [embed] });
 }

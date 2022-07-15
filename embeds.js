@@ -1,7 +1,7 @@
 const config = require('./config.js');
 const colors = config.colors;
 const Discord = require('discord.js');
-const { formatTime } = require('./utils.js');
+const { formatTime, rgbToHex, removeHex } = require('./utils.js');
 const { inspect } = require('util');
 
 let embeds = {};
@@ -80,6 +80,31 @@ embeds.jsError = (title = 'error', error, full) => {
 		.setColor(colors.paleRed)
 		.setDescription(`${Discord.Formatters.codeBlock('js', error)}${!full ? '\nFull error was sent to Support server.' : ''}`)
 		.setTimestamp()
+	return embed;
+}
+
+embeds.vehicleInfo = (vehicle, onlineData) => {
+	console.log(vehicle.color[0])
+	let embed = new Discord.MessageEmbed()
+		.setTitle(onlineData ? `${onlineData.modelData.name} (${vehicle.id})` : `Dane pojazdu ${vehicle.id}`)
+		.setColor(rgbToHex(...vehicle.color[0]))
+		.addField('» Silnik', vehicle.engine.toString(), true)
+		.addField('» Bak', `${vehicle.fuel}/${vehicle.tank}l`, true)
+		.addField('» Przebieg', `${vehicle.mileage} km`, true)
+
+		.addField('» Właściciel', `${vehicle.owner.nick} (${vehicle.owner.id})`, true)
+		.addField('» Ostatni kierowca', removeHex(vehicle.lastDriver), true) // dodac usuwanie hex
+		.addField('» Przechowalnia', vehicle.parking ? 'Tak' : 'Nie', true)
+
+		.addField('» Rodzaj silnika', vehicle.engineType.toString(), true)
+		.addField('» Cylindry', vehicle.cylinders.toString(), true)
+		.addField('» Tablica rejestracyjna', vehicle.plateText, true);
+
+	if (vehicle.firstModel) embed.setDescription('**Pierwszy model tego pojazdu!**');
+	if (vehicle.tune.mechanical.length > 0) embed.addField('» Tuning mechaniczny', vehicle.tune.mechanical.join(', '), true);
+	if (vehicle.tune.visual.length > 0) embed.addField('» Tuning wizualny', vehicle.tune.visual.join(', '), true);
+	if (onlineData.location) embed.addField('» Lokalizacja', onlineData.location);
+	embed.addField('» Data utworzenia', `<t:${vehicle.createDate.getTime()/1000}:F>`); // na koncu
 	return embed;
 }
 
