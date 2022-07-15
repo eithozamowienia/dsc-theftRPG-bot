@@ -1,0 +1,58 @@
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+CREATE TABLE IF NOT EXISTS `discordcodes` (
+  `i` int(11) NOT NULL AUTO_INCREMENT,
+  `mta_uid` int(11) NOT NULL,
+  `discord_id` varchar(20) DEFAULT NULL,
+  `discord_username` varchar(32) DEFAULT NULL,
+  `code` varchar(16) NOT NULL,
+  `avatar` varchar(2048) DEFAULT NULL,
+  `generationTime` timestamp NOT NULL DEFAULT current_timestamp(),
+  `discordConnectionTime` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`i`),
+  UNIQUE KEY `mta_uid` (`mta_uid`),
+  UNIQUE KEY `code` (`code`),
+  UNIQUE KEY `discord_id` (`discord_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+COMMIT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+CREATE TABLE IF NOT EXISTS `dsc_special_channels` (
+  `i` int(11) NOT NULL AUTO_INCREMENT,
+  `id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`i`),
+  UNIQUE KEY `id` (`id`),
+  UNIQUE KEY `type` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+COMMIT;
