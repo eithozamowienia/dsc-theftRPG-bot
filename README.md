@@ -8,7 +8,7 @@ module.exports = {
 }
 ```
 3. Zaimportuj do bazy danych strukturę z `dbstructure.txt`
-4. Wrzuć pliki z folderu MTA/ na serwer w MTA.
+4. Wrzuć pliki z folderu MTA/ na serwer w MTA - w pliku `webhook.lua` zamień link do webhooka na swój.
 5. Wpisz w konsoli serwera
 ```
 addaccount eithodiscordbot {twojehasło}
