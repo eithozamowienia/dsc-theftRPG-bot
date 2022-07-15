@@ -1,0 +1,5 @@
+addaccount eithodiscordbot {password}
+authserial eithodiscordbot httppass
+
+przykład:
+https://imgur.com/a/meaNzpt

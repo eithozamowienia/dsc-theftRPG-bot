@@ -22,8 +22,8 @@ const config = {
 		questionBlue: 'https://i.imgur.com/7sn8t99.png',
 		pollGif: 'https://i.imgur.com/vZRvG5N.gif'
 	},
-	MTAScriptName: 'zamowienie20220713',
-	environment: 'dev',
+	MTAScriptName: 'eithodiscordbot',
+	environment: 'prod',
 	dev: {
 		server: '996937494291558471',
 		channels: {

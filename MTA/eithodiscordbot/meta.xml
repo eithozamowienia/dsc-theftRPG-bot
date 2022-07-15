@@ -1,0 +1,25 @@
+<meta>
+	<info author='Eitho' version='1.0.0' />
+	<min_mta_version server='1.5.4-9.11413' />
+	<script src='generateCode.lua' />
+	<script src='webhook.lua' />
+	<script src='s.lua' />
+
+	<!--
+		Użycie:
+		exports.nazwategoskryptu:premiumChatDiscord(mta_uid, mta_nick, treść);
+		np. exports.eithodiscordbot:premiumChatDiscord(getElementData(plr, 'player:uid'), getPlayerName(plr), "Treść");
+	-->
+	<export function='premiumChatDiscord' type='server' />
+
+	<export function='test' http='true' />
+	<export function='getPlayerFromUID' http='true' />
+	<export function='onDiscordAccountConnected' http='true' />
+	<export function='isPlayerOnline' http='true' />
+	<export function='getPlayersOnlineList' http='true' />
+	<export function='getPlayersCount' http='true' />
+	<export function='getVehicleInfoFromModel' http='true' />
+	<export function='getPlayerLocation' http='true' />
+	<export function='premiumChat' http='true' />
+	<export function='getVehicleLocation' http='true' />
+</meta>
