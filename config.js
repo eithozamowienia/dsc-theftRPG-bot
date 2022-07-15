@@ -46,20 +46,20 @@ const config = {
 	prod: {
 		server: '970356655952920626',
 		channels: {
-			logs: ''
+			logs: '997517429515223060'
 		},
 		db: {
-			host: '',
-			port: '',
-			dbname: 'db_85156',
-			login: '',
-			password: ''
+			host: '137.74.6.118',
+			port: 3306,
+			database: 'db_85156',
+			user: 'db_85156',
+			password: 'eEXFjKQi90cC'
 		},
 		mta: {
-			ip: '',
-			port: '',
-			password: '',
-			authcode: ''
+			ip: '51.75.35.120',
+			port: '20877',
+			password: 't4jn3h4suo',
+			authcode: '5676536'
 		}
 	}
 }

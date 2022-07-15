@@ -5,7 +5,7 @@
 ----------------------------------------------------------------------------------------------------------------------------------------------
 
 local webhooks = {
-	premiumChat = 'https://discord.com/api/webhooks/997286176962641935/Yjdnl9hf-WGnESEMAa8OUZmts0fjh0i7lfAxFtj7lBzR8r89_v6JdRF-9yyEuuAtL2l1'
+	premiumChat = 'https://discord.com/api/webhooks/997517744901730374/3q8jvNqw5lU3BihETottJSCNn2PDNAW6_eEgDbakXIZyn2bqHCB5Wg-5RtdEb4Il1SrR'
 }
 
 -----------------------------------------------------------------------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ local function sendMessage(webhook, content, author)
 	assert(webhook, 'Zły argument @ \'sendMessage\' [Nie podano webhooka do wykorzystania.]');
 	assert(webhooks[webhook], 'Zły argument @ \'sendMessage\' [Nie znaleziono podanego webhooka.]');
 	assert(content, 'Zły argument @ \'sendMessage\' [Nie podano treści wiadomości.]');
-	assert(content:len() > 2, 'Zły argument @ \'sendMessage\' [Wiadomość jest zbyt krótka.]');
+--	assert(content:len() > 2, 'Zły argument @ \'sendMessage\' [Wiadomość jest zbyt krótka.]');
 	local sendOptions = {
 		formFields = {
 			content = content,
@@ -58,5 +58,5 @@ function premiumChatToDiscord(mta_uid, mta_nick, content)
 	assert(mta_uid, 'Nie podano UID gracza.');
 	assert(mta_nick, 'Nie podano nicku gracza.');
 	assert(content, 'Nie podano treści wiadomości.');
-	sendMessage('premiumChat', content, mta_nick..' ['..mta_uid..']');
+	sendMessage('premiumChat', content, mta_nick:gsub("#%x%x%x%x%x%x","")..' ['..mta_uid..']');
 end
