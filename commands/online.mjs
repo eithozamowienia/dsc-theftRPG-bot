@@ -1,5 +1,5 @@
 import { SlashCommandBuilder } from '@discordjs/builders';
-import { dli } from '../utils.js';
+import { dli, removeHex } from '../utils.js';
 import embeds from '../embeds.js';
 
 const commandName = 'online';
@@ -19,7 +19,7 @@ export async function execute(interaction) {
 	}
 
 	const playersCount = onlinePlayersList.length;
-	const players = onlinePlayersList.map(player => `${player.admin ? `[${player.admin.desc}] ` : ''}(*${player.ID}*) **${player.nick}**${player.discord_id ? ` (<@${player.discord_id}>)` : ''}`);
+	const players = onlinePlayersList.map(player => `${player.admin ? `[${player.admin.desc}] ` : ''}(*${player.ID}*) **${removeHex(player.nick)}**${player.discord_id ? ` (<@${player.discord_id}>)` : ''}`);
 	const embed = embeds.success(`${playersCount} ${dli(playersCount, 'gracz', 'graczy', 'graczy')} online`, players.join('\n'));
 	return interaction.reply({ embeds: [embed] });
 }

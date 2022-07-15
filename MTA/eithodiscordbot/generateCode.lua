@@ -26,7 +26,7 @@ addCommandHandler('discord', function(plr)
         return;
     end
     setElementData(plr, 'LastDiscordConnectionAttempt', getTickCount(), false);
-    local isCodeAlreadyGenerated = exports._____:dbGet('SELECT * FROM discordCodes WHERE mta_uid=?', getElementData(plr, 'player:uid')); -- zmien na swoj export
+    local isCodeAlreadyGenerated = exports._____:dbGet('SELECT * FROM discordcodes WHERE mta_uid=?', getElementData(plr, 'player:uid')); -- zmien na swoj export
     if (isCodeAlreadyGenerated and #isCodeAlreadyGenerated > 0) then
         if (isCodeAlreadyGenerated[1].discord_id) then
             outputChatBox('✘#ffffff Twoje konto jest już połączone z kontem #01579B'..isCodeAlreadyGenerated[1].discord_username..'#ffffff na Discordzie!', plr, 255, 0, 0, true);
@@ -38,7 +38,7 @@ addCommandHandler('discord', function(plr)
         return;
     end
     local code = generateString(8);
-    exports.______:dbSet('INSERT INTO discordCodes (mta_uid, code) VALUES (?, ?);', getElementData(plr, 'player:uid'), code); -- zmien na swoj export i na swoją elementdate
+    exports.______:dbSet('INSERT INTO discordcodes (mta_uid, code) VALUES (?, ?);', getElementData(plr, 'player:uid'), code); -- zmien na swoj export i na swoją elementdate
     outputChatBox('✔#ffffff Pomyślnie wygenerowano kod łączenia. Zapisz go, ponieważ nie możesz go utworzyć drugi raz. Użyj go na naszym discordzie, wpisując #01579B/połącz <twój kod>', plr, 0, 255, 0, true);
     outputChatBox('✔#ffffff Twój kod: #01579B'..code, plr, 0, 255, 0, true);
 end)

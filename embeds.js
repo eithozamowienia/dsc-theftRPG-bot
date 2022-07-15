@@ -84,7 +84,6 @@ embeds.jsError = (title = 'error', error, full) => {
 }
 
 embeds.vehicleInfo = (vehicle, onlineData) => {
-	console.log(vehicle.color[0])
 	let embed = new Discord.MessageEmbed()
 		.setTitle(onlineData ? `${onlineData.modelData.name} (${vehicle.id})` : `Dane pojazdu ${vehicle.id}`)
 		.setColor(rgbToHex(...vehicle.color[0]))

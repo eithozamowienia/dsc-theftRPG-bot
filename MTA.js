@@ -218,6 +218,7 @@ module.exports = (bot) => {
 		const players = await MTA[s].getPlayersOnlineList();
 		if (!players || players.error) return false;
 		const connectedaccounts = await bot.db.getConnectedAccounts();
+		if (!connectedaccounts)  return players;
 		const playersList =  players.map(player => {
 			let data = player;
 			const connected = connectedaccounts.find(account => account.mta_uid == player.UID);

@@ -10,7 +10,7 @@
 		exports.nazwategoskryptu:premiumChatDiscord(mta_uid, mta_nick, treść);
 		np. exports.eithodiscordbot:premiumChatDiscord(getElementData(plr, 'player:uid'), getPlayerName(plr), "Treść");
 	-->
-	<export function='premiumChatDiscord' type='server' />
+	<export function='premiumChatToDiscord' type='server' />
 
 	<export function='test' http='true' />
 	<export function='getPlayerFromUID' http='true' />

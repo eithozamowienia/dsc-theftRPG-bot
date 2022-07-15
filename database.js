@@ -93,13 +93,13 @@ module.exports = (bot) => {
 	}
 
 	bot.db.getConnectedAccounts = async () => {
-		const [rows] = await pool.query('SELECT * FROM discordCodes WHERE discord_id IS NOT NULL');
+		const [rows] = await pool.query('SELECT * FROM discordcodes WHERE discord_id IS NOT NULL');
 		if (rows.length > 0) return rows;
 		return false;
 	}
 
 	bot.db.updateAvatar = async (discordID, avatarURL) => {
-		const [rows] = await pool.execute('UPDATE discordCodes SET avatar=? WHERE discord_id=?', [avatarURL, discordID]);
+		const [rows] = await pool.execute('UPDATE discordcodes SET avatar=? WHERE discord_id=?', [avatarURL, discordID]);
 		if (rows.affectedRows > 0) return true;
 		return false;
 	}
@@ -116,14 +116,14 @@ module.exports = (bot) => {
 	}
 
 	bot.db.getDiscordIDFromMTAUid = async UID => {
-		const [res] = await pool.query('SELECT discord_id FROM discordCodes WHERE mta_uid=?', [UID]);
+		const [res] = await pool.query('SELECT discord_id FROM discordcodes WHERE mta_uid=?', [UID]);
 		if (!res || res.length == 0)
 			return false;
 		return res[0].discord_id;
 	}
 
 	bot.db.getMTAUIDFromDiscordID = async discordID => {
-		const [res] = await pool.query('SELECT mta_uid FROM discordCodes WHERE discord_id=?', [discordID]);
+		const [res] = await pool.query('SELECT mta_uid FROM discordcodes WHERE discord_id=?', [discordID]);
 		if (!res || res.length == 0)
 			return false;
 		return res[0].mta_uid;
@@ -140,7 +140,7 @@ module.exports = (bot) => {
 	}
 
 	bot.db.getAdminsList = async () => {
-		const [rows] = await pool.query('SELECT serial, sr_admins.level, id AS UID, login, discord_id FROM sr_admins JOIN sr_users ON sr_admins.serial = sr_users.register_serial LEFT JOIN discordCodes on sr_users.id = discordCodes.mta_uid ORDER BY sr_admins.level DESC;');
+		const [rows] = await pool.query('SELECT serial, sr_admins.level, id AS UID, login, discord_id FROM sr_admins JOIN sr_users ON sr_admins.serial = sr_users.register_serial LEFT JOIN discordcodes on sr_users.id = discordcodes.mta_uid ORDER BY sr_admins.level DESC;');
 		if (rows.length > 0) return rows;
 		return false;
 	}
@@ -149,7 +149,6 @@ module.exports = (bot) => {
 
 	bot.db.getPlayerVehiclesList = async UID => {
 		const [res] = await pool.query('SELECT id, model, silnik AS engine FROM sr_vehicles WHERE ownedPlayer=? LIMIT 300', [UID]);
-		console.log(res);
 		if (!res || res.length == 0)
 			return false;
 		return res;

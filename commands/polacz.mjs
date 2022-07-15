@@ -14,7 +14,7 @@ export const data = new SlashCommandBuilder()
 export async function execute(interaction) {
 	const bot = interaction.client;
 	const db = interaction.client.db.pool;
-	const [alreadyConnected] = await db.query('SELECT mta_uid FROM discordCodes WHERE discord_id=?', [interaction.user.id]);
+	const [alreadyConnected] = await db.query('SELECT mta_uid FROM discordcodes WHERE discord_id=?', [interaction.user.id]);
 	if (alreadyConnected.length > 0) {
 		const mtaData = await bot.db.getPlayerData(alreadyConnected[0].mta_uid);
 		let embed = embeds.error(`${mtaData.login}, cóż ty wyrabiasz`, `Twoje konto Discord jest już połączone z kontem w MTA.`)
@@ -48,7 +48,7 @@ export async function executeAction(interaction) {
 	const code = interaction.fields.getTextInputValue('code');
 	const bot = interaction.client;
 	const db = interaction.client.db.pool;
-	const [res] = await db.query('SELECT * FROM discordCodes WHERE discord_id is null AND mta_uid is not null AND code=?', [code]);
+	const [res] = await db.query('SELECT * FROM discordcodes WHERE discord_id is null AND mta_uid is not null AND code=?', [code]);
 	if (!res || res.length == 0) {
 		const embed = embeds.error('Łączenie konta Discord z MTA', `Podany kod (\`${escapeMarkdown(code)}\`) nie istnieje.\nNa pewno kod został wcześniej wygenerowany w MTA komendą /discord?`);
 		return interaction.reply({ embeds: [embed], ephemeral: true });
@@ -60,7 +60,7 @@ export async function executeAction(interaction) {
 	}
 	const embed = embeds.success('Pomyślnie połączono', `Cześć, ${escapeMarkdown(data.login)}.`);
 	await interaction.reply({ embeds: [embed] });
-	await db.query('UPDATE discordCodes SET discord_id=?, discord_username=?, avatar=?, discordConnectionTime=now() WHERE code=?', [interaction.user.id, interaction.user.tag, interaction.user.avatarURL(), code]);
+	await db.query('UPDATE discordcodes SET discord_id=?, discord_username=?, avatar=?, discordConnectionTime=now() WHERE code=?', [interaction.user.id, interaction.user.tag, interaction.user.avatarURL(), code]);
 	bot.MTA.connection[config.MTAScriptName].onDiscordAccountConnected(interaction.user.id, interaction.user.tag, data.UID);
 	bot.MTA.syncRoles(interaction.member);
 }
