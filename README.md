@@ -15,5 +15,6 @@ addaccount eithodiscordbot {twojehasło}
 authserial eithodiscordbot httppass
 ```
 i uzupełnij ustawienia w `config.js` (prod) tak jak tutaj: https://imgur.com/a/meaNzpt
+
 6. Uzupełnij dane do bazy danych, ID serwera Discord, ID kanału z logami na serwerze w `config.js`
 7. Włącz! `node main.js`
