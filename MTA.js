@@ -280,7 +280,10 @@ module.exports = (bot) => {
 			bot.MTA.removeSpecialRole(discordMember, 'premium', 'nie wykryto premium w bot.MTA.syncRoles()');
 		}*/
 		
-		await bot.db.updateAvatar(discordMember.id, discordMember.user.avatarURL());
+
+		let avatar = discordMember.user.avatarURL({ extension: 'png', forceStatic: true, size: 512 });
+		avatar = avatar.replace(/\.(\w+)\?/g, '.png?');
+		await bot.db.updateAvatar(discordMember.id, avatar);
 		return true;
 	}
 

@@ -123,7 +123,8 @@ bot.on('ready', async () => {
 	bot.updateAllAvatars();
 	updateVoiceChannel();
 	setInterval(updateVoiceChannel, 60000*5);
-	bot.syncAllUsers();
+	await bot.syncAllUsers();
+	console.log('change this part'); // vstore po zobaczeniu tego stringa dopiero zamieni STARTING na RUNNING
 });
 
 bot.on('messageCreate', async message => {
@@ -183,8 +184,11 @@ bot.updateAllAvatars = async () => {
 		const member = await bot.guild.members.fetch(account.discord_id);
 		if (!member) return false;
 		const userAvatar = member.user.avatarURL();
+		if (!userAvatar) return false;
 		if (userAvatar == account.avatar) return false;
-		database.updateAvatar(account.discord_id, userAvatar);
+		let avatar = member.user.avatarURL({ extension: 'png', forceStatic: true, size: 512 });
+		avatar = avatar.replace(/\.(\w+)\?/g, '.png?');
+		database.updateAvatar(account.discord_id, avatar);
 	});
 
 /*	for (const account of connectedAccounts) {
@@ -198,10 +202,11 @@ bot.updateAllAvatars = async () => {
 
 bot.syncAllUsers = async () => {
 	const guildMembers = await bot.guild.members.fetch();
-	guildMembers.map(async member => {
+	await Promise.all( guildMembers.map(async member => {
 		if (member.user.bot) return false;
 		await bot.MTA.syncRoles(member);
-	});
+	}));
+	return true;
 }
 
 bot.on('guildMemberUpdate', (oldMember, newMember) => {
@@ -211,7 +216,10 @@ bot.on('guildMemberUpdate', (oldMember, newMember) => {
 
 bot.on('userUpdate', async (oldUser, newUser) => {
 	if (oldUser.avatarURL() === newUser.avatarURL()) return;
-	await database.updateAvatar(newUser.id, newUser.avatarURL());
+	if (!newUser.avatarURL()) return;
+	let avatar = newUser.avatarURL({ extension: 'png', forceStatic: true, size: 512 });
+	avatar = avatar.replace(/\.(\w+)\?/g, '.png?');
+	await database.updateAvatar(newUser.id, avatar);
 });
 
 async function updateVoiceChannel() {
