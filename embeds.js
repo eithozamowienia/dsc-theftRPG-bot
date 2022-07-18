@@ -101,7 +101,13 @@ embeds.vehicleInfo = (vehicle, onlineData) => {
 
 	if (vehicle.firstModel) embed.setDescription('**Pierwszy model tego pojazdu!**');
 	if (vehicle.tune.mechanical.length > 0) embed.addField('» Tuning mechaniczny', vehicle.tune.mechanical.join(', '), true);
-	if (vehicle.tune.visual.length > 0) embed.addField('» Tuning wizualny', vehicle.tune.visual.join(', '), true);
+	if (vehicle.tune.visual.length > 0) {
+		const visualTune = vehicle.tune.visual
+			.map(tune => tune[0] == tune[1] ? tune[0] : `${tune[0]}: ${tune[1]}`)
+			.map(tune => '- '+tune)
+			.join('\n');
+		embed.addField('» Tuning wizualny', visualTune, true);
+	}
 	if (onlineData.location) embed.addField('» Lokalizacja', onlineData.location);
 	embed.addField('» Data utworzenia', `<t:${vehicle.createDate.getTime()/1000}:F>`); // na koncu
 	return embed;
