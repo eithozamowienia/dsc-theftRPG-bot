@@ -13,7 +13,7 @@ end
 
 
 function onDiscordAccountConnected(discordID, discordNick, mtaUID)
-	local plr = getPlayerFromMTA(mtaUID);
+	local plr = getPlayerFromUID(mtaUID);
 	if (not plr) then return false end;
 	outputChatBox('* Twoje konto zostało połączone z Discordem!', plr, 0, 255, 0); -- tu sobie mozesz zrobic jakies ladne powiadomienia
 	outputChatBox('* Nazwa połączonego konta na Discordzie: '..discordNick, plr, 0, 255, 0);
